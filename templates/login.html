@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f0f2f5; }
+        .form-container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 350px; background: white; }
+        input { width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        a { display: block; text-align: center; margin-top: 10px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Вход в систему</h2>
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Имя пользователя" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+        <a href="/">Назад к регистрации</a>
+    </form>
+</div>
+</body>
+</html>

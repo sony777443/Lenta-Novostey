@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="
+ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить новость</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .form-container { width: 400px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        input, textarea { width: 100%; margin-bottom: 15px; padding: 10px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Новая публикация</h2>
+    <form action="/add-news" method="post">
+        <input type="text" name="title" placeholder="Заголовок новости" required>
+        <textarea name="content" rows="5" placeholder="Текст новости..." required></textarea>
+        <button type="submit">Опубликовать</button>
+    </form>
+    <br>
+    <a href="/profile">Назад в профиль</a>
+</div>
+</body>
+</html>

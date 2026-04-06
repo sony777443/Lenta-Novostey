@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать новость</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background: #f4f7f6; }
+        .form-container { width: 400px; padding: 20px; border: 1px dotted #ccc; border-radius: 8px; background: white; }
+        input, textarea { width: 100%; margin-bottom: 15px; padding: 10px; box-sizing: border-box; }
+        .btn-save { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>✏️ Редактирование</h2>
+    <form action="/update-news/{{ news.id }}" method="post">
+        <input type="text" name="title" value="{{ news.title }}" required>
+        <textarea name="content" rows="5" required>{{ news.content }}</textarea>
+        <button type="submit" class="btn-save">Сохранить изменения</button>
+    </form>
+    <br>
+    <a href="/profile">Отмена</a>
+</div>
+</body>
+</html>

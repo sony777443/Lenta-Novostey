@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личные данные</title>
+    <style>
+        /* Современный фон с градиентом */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+
+        .profile-card {
+            background: white; padding: 40px; border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center;
+            width: 380px; position: relative;
+        }
+
+        /* Стиль круглой аватарки (фотографии) */
+        .avatar-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px;
+        }
+
+        .avatar-img {
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            object-fit: cover; /* Чтобы фото не искажалось */
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #007bff; /* Цвет фона, если фото еще нет */
+        }
+
+        /* Кнопка смены фото */
+        .upload-btn {
+            cursor: pointer;
+            color: #007bff;
+            font-size: 13px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .upload-btn:hover { color: #0056b3; text-decoration: underline; }
+
+        h2 { margin: 10px 0; color: #333; }
+
+        .info-box { background: #f8f9fa; padding: 15px; border-radius: 12px; margin-top: 20px; text-align: left; }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .info-label { font-weight: bold; color: #555; font-size: 14px; }
+        .info-value { color: #007bff; font-family: monospace; font-size: 15px; font-weight: bold; }
+
+        .alert-success { background-color: #d4edda; color: #155724; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 13px; transition: opacity 0.5s ease; }
+
+        .btn { display: block; width: 100%; padding: 12px; margin-top: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; text-align: center; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-change { background: #ffc107; color: black; }
+        .btn-back { background: #6c757d; color: white; }
+        .btn-logout { background: #dc3545; color: white; }
+
+        .edit-password-form { margin-top: 20px; display: none; padding-top: 15px; border-top: 1px dashed #ccc; }
+        input[type="password"] { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+    <!-- Сообщение об успехе -->
+    {% if success_msg == "success" %}
+    <div id="alert" class="alert-success">✅ Пароль обновлен!</div>
+    {% endif %}
+
+    <!-- Аватарка -->
+    <div class="avatar-container">
+        <img src="{{ avatar }}" class="avatar-img" alt="Аватар">
+    </div>
+
+    <!-- Форма загрузки фото (невидимая кнопка) -->
+    <form action="/upload-avatar" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="username" value="{{ username }}">
+        <label for="file-input" class="upload-btn">Сменить фотографию</label>
+        <input id="file-input" type="file" name="file" style="display: none;" onchange="this.form.submit()">
+    </form>
+
+    <h2>{{ username }}</h2>
+
+    <div class="info-box">
+        <div class="info-row"><span class="info-label">Логин:</span> <span class="info-value">{{ username }}</span></div>
+        <div class="info-row"><span class="info-label">Пароль:</span> <span class="info-value">{{ password }}</span></div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-change" onclick="document.getElementById('edit-form').style.display='block'">Изменить пароль</button>
+
+        <div id="edit-form" class="edit-password-form">
+            <form action="/update-password" method="post">
+                <input type="hidden" name="username" value="{{ username }}">
+                <input type="password" name="new_password" placeholder="Новый пароль" minlength="6" required>
+                <input type="password" name="confirm_new_password" placeholder="Повторите пароль" required>
+                <button type="submit" class="btn" style="background: #28a745; color: white;">Сохранить</button>
+            </form>
+        </div>
+
+        <a href="/profile" class="btn btn-back">В личный кабинет</a>
+        <a href="/" class="btn btn-logout">Выйти из аккаунта</a>
+    </div>
+</div>
+
+<script>
+    // Скрипт исчезновения уведомления
+    window.onload = function() {
+        var alert = document.getElementById('alert');
+        if (alert) {
+            setTimeout(function() {
+                alert.style.opacity = '0';
+                setTimeout(function() { alert.style.display = 'none'; }, 500);
+            }, 4000);
+        }
+    };
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f0f2f5; }
+        .form-container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 350px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        input { width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Контейнер для кнопок в ряд */
+        .button-group { display: flex; gap: 10px; }
+
+        .btn-reg { flex: 2; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .btn-login { flex: 1; padding: 10px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px; text-align: center; font-size: 14px; line-height: 20px; }
+
+        .btn-reg:hover { background: #0056b3; }
+        .btn-login:hover { background: #5a6268; }
+        .error { color: red; font-size: 14px; margin-bottom: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Создать аккаунт</h2>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+    <form action="/register" method="post">
+        <input type="text" name="username" placeholder="Имя пользователя" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <input type="password" name="confirm_password" placeholder="Повторите пароль" required>
+
+        <div class="button-group">
+            <button type="submit" class="btn-reg">Регистрация</button>
+            <!-- Новая кнопка Войти справа -->
+            <a href="/login" class="btn-login">Войти</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+

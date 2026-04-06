@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px 20px; background-color: #f4f7f6; }
+        .profile-container { background: white; padding: 30px; border-radius: 15px; max-width: 700px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .button-group { display: flex; gap: 15px; justify-content: center; margin-bottom: 30px; }
+        .btn { padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; color: white; border: none; cursor: pointer; }
+        .btn-home { background: #6c757d; }
+        .btn-add { background: #ffc107; color: #212529; }
+
+        /* Стили для формы поиска */
+        .search-container { margin-bottom: 25px; display: flex; gap: 10px; }
+        .search-input { flex-grow: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn-search { background: #007bff; padding: 10px 20px; }
+
+        .news-section { text-align: left; margin-top: 30px; }
+        .news-item { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #eee; padding: 20px 0; }
+        .actions { display: flex; gap: 8px; }
+        .btn-edit { background: #007bff; font-size: 12px; padding: 8px 12px; }
+        .btn-delete { background: #ff4d4d; font-size: 12px; padding: 8px 12px; }
+    </style>
+</head>
+<body>
+<div class="profile-container">
+    <h1>👤 Личный кабинет</h1>
+
+    <div class="button-group">
+        <a href="/dashboard" class="btn btn-home">🏠 На главную</a>
+        <a href="/add-news" class="btn btn-add">➕ Добавить новость</a>
+    </div>
+
+    <div class="news-section">
+        <h2>Ваши публикации:</h2>
+
+        <!-- ФОРМА ПОИСКА -->
+        <form action="/profile" method="get" class="search-container">
+            <input type="text" name="search" class="search-input" placeholder="Поиск по заголовку..." value="{{ search_query if search_query else '' }}">
+            <button type="submit" class="btn btn-search">Найти</button>
+            {% if search_query %}
+            <a href="/profile" style="color: #666; text-decoration: none; align-self: center;">Сброс</a>
+            {% endif %}
+        </form>
+        <hr>
+
+        {% if news_list %}
+        {% for id, title, content in news_list %}
+        <div class="news-item">
+            <div class="news-content">
+                <h3>{{ title }}</h3>
+                <p>{{ content }}</p>
+            </div>
+            <div class="actions">
+                <a href="/edit-news/{{ id }}" class="btn btn-edit">Изменить</a>
+                <form action="/delete-news/{{ id }}" method="post" onsubmit="return confirm('Удалить?')">
+                    <button type="submit" class="btn btn-delete">Удалить</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p style="text-align: center; color: #999;">Ничего не найдено.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
+
